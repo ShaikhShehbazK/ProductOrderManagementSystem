@@ -13,6 +13,8 @@ import in.sp.main.repositories.RoleRepository;
 import in.sp.main.repositories.UserRepository;
 import in.sp.main.security.JwtService;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -66,5 +68,26 @@ public class UserServiceImpl implements UserService {
 	    }
 
 	    return jwtService.generateToken(user.getEmail());
+	}
+
+	@Override
+	public List<User> getAllUsers() {
+	    return userRepository.findAll();
+	}
+
+	@Override
+	public String updateUserRole(Long userId, Long roleId) {
+
+	    User user = userRepository.findById(userId)
+	            .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+	    Role role = roleRepository.findById(roleId)
+	            .orElseThrow(() -> new ResourceNotFoundException("Role not found"));
+
+	    user.setRole(role);
+
+	    userRepository.save(user);
+
+	    return "User role updated successfully";
 	}
 }

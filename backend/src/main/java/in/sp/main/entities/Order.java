@@ -1,5 +1,8 @@
 package in.sp.main.entities;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -32,6 +35,7 @@ public class Order {
     private Address address;
     
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
     private List<OrderItem> items = new ArrayList<>();
     
 

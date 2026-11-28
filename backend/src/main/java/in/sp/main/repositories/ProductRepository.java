@@ -17,4 +17,5 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     List<Product> findByEnabledTrue();
 
+    List<Product> findByEnabledTrueAndCategoryId(Long categoryId);
 }

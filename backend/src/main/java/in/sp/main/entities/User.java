@@ -1,6 +1,8 @@
 
 package in.sp.main.entities;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -23,7 +25,8 @@ public class User {
     @Email(message = "Invalid email format")
     @Column(nullable = false, unique = true)
     private String email;
-
+    
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @NotBlank(message = "Password is required")
     @Column(nullable = false, length = 255)
     private String password;
